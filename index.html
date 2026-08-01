@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#1d0b30"/>
+<meta name="description" content="A premium romantic surprise for National Girlfriend's Day."/>
+<title>Happy National Girlfriend's Day ❤️</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<noscript><div class="noscript-note">Please enable JavaScript for the full experience 💖</div></noscript>
+
+<!-- ===================== PRELOADER ===================== -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-heart">💗</span>
+    <p>preparing a little magic…</p>
+  </div>
+</div>
+
+<!-- ===================== BACKGROUND LAYERS ===================== -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="ambient" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+</div>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- ===================== MAIN SCENE ===================== -->
+<main id="scene">
+
+  <!-- STAGE 0 : LANDING -->
+  <section id="stage-intro" class="stage">
+    <div class="card glass" id="introCard">
+      <div class="card-eyebrow">🌹&nbsp;&nbsp;National Girlfriend's Day&nbsp;&nbsp;🌹</div>
+      <h1 class="title">🌹 Happy National<br/>Girlfriend's Day 🌹</h1>
+      <p class="subtitle">A special surprise made with all my love ❤️</p>
+      <div class="for">For</div>
+      <div class="hername">❤️ <span id="herName">My Love</span> ❤️</div>
+      <div class="divider"><span class="divider-diamond">✦</span></div>
+      <button id="clickMe" type="button" aria-label="Start the experience">💖 Click Me 💖</button>
+      <p class="card-hint">tap the button to begin ✨</p>
+    </div>
+  </section>
+
+  <!-- STAGE 1 : MAGIC ROSE -->
+  <section id="stage-rose" class="stage">
+    <div class="rose-scene">
+      <h2 class="bloom-heading">a rose, for the one I love…</h2>
+      <svg id="roseSvg" viewBox="0 0 600 920" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="gOuter" cx="50%" cy="42%" r="75%">
+            <stop offset="0%" stop-color="#ff5d7f"/>
+            <stop offset="45%" stop-color="#d11a47"/>
+            <stop offset="100%" stop-color="#7a0c2c"/>
+          </radialGradient>
+          <radialGradient id="gMid" cx="50%" cy="45%" r="70%">
+            <stop offset="0%" stop-color="#ff7ea1"/>
+            <stop offset="50%" stop-color="#e23c68"/>
+            <stop offset="100%" stop-color="#93153b"/>
+          </radialGradient>
+          <radialGradient id="gInner" cx="50%" cy="48%" r="68%">
+            <stop offset="0%" stop-color="#ffb3c6"/>
+            <stop offset="55%" stop-color="#ff5c8a"/>
+            <stop offset="100%" stop-color="#c2185b"/>
+          </radialGradient>
+          <radialGradient id="gCore" cx="50%" cy="55%" r="62%">
+            <stop offset="0%" stop-color="#ffe4ec"/>
+            <stop offset="65%" stop-color="#ff8fab"/>
+            <stop offset="100%" stop-color="#e11d48"/>
+          </radialGradient>
+          <radialGradient id="gSepal" cx="50%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#2f9e57"/>
+            <stop offset="100%" stop-color="#0b4224"/>
+          </radialGradient>
+          <linearGradient id="gStem" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#07351c"/>
+            <stop offset="55%" stop-color="#1d7a41"/>
+            <stop offset="100%" stop-color="#3fae6b"/>
+          </linearGradient>
+          <linearGradient id="gLeaf" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0f5c30"/>
+            <stop offset="100%" stop-color="#54c07b"/>
+          </linearGradient>
+          <linearGradient id="gRibbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff9ec4"/>
+            <stop offset="60%" stop-color="#e53e76"/>
+            <stop offset="100%" stop-color="#a3124a"/>
+          </linearGradient>
+          <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe9b3" stop-opacity="0.9"/>
+            <stop offset="32%" stop-color="#ff9ec0" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ff9ec0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="gGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff3d6"/>
+            <stop offset="60%" stop-color="#ffd98a"/>
+            <stop offset="100%" stop-color="#e8a33d"/>
+          </radialGradient>
+          <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="34"/>
+          </filter>
+          <g id="petalShape">
+            <path d="M60,140 C30,118 14,80 24,48 C32,22 46,8 60,4 C74,8 88,22 96,48 C106,80 90,118 60,140 Z"/>
+            <path d="M60,116 C44,100 36,80 44,56 C50,40 56,30 60,28 C64,30 70,40 76,56 C84,80 76,100 60,116 Z" fill="#ffffff" opacity="0.16"/>
+            <path d="M60,132 C42,112 30,82 36,54" fill="none" stroke="#5e061f" stroke-width="2" opacity="0.32"/>
+          </g>
+          <g id="sepalShape">
+            <path d="M0,0 C-26,-8 -44,-30 -42,-56 C-26,-44 -16,-30 -10,-12 Z"/>
+            <path d="M0,0 C26,-8 44,-30 42,-56 C26,-44 16,-30 10,-12 Z"/>
+          </g>
+          <g id="leafShape">
+            <path d="M0,2 C28,-22 62,-24 92,-4 C62,26 28,26 0,2 Z"/>
+            <path d="M2,2 C28,-8 60,-10 88,-4" fill="none" stroke="#083f20" stroke-width="2.4" opacity="0.75"/>
+            <path d="M24,-8 C34,-13 52,-14 66,-11" fill="none" stroke="#083f20" stroke-width="1.6" opacity="0.5"/>
+          </g>
+          <g id="starSparkle">
+            <path d="M0,-13 C1.8,-4.6 4.6,-1.8 13,0 C4.6,1.8 1.8,4.6 0,13 C-1.8,4.6 -4.6,1.8 -13,0 C-4.6,-1.8 -1.8,-4.6 0,-13 Z"/>
+            <circle cx="0" cy="0" r="3.2"/>
+          </g>
+          <g id="tinyHeart">
+            <path d="M0,8 C-11,-2 -15,-10 -9,-15 C-4,-18 0,-14 0,-10 C0,-14 4,-18 9,-15 C15,-10 11,-2 0,8 Z"/>
+          </g>
+        </defs>
+        <g id="bouquet"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STAGE 2 : LOVE MESSAGE -->
+  <section id="stage-message" class="stage">
+    <div class="glass message-card" id="messageCard">
+      <div class="message-ornament">❀</div>
+      <div id="typewriter"></div>
+      <p class="message-sign">— Forever yours ❤️</p>
+    </div>
+    <p class="msg-footer">🌹&nbsp;&nbsp;💕&nbsp;&nbsp;🌹</p>
+  </section>
+</main>
+
+<!-- ===================== FOREGROUND PARTICLES ===================== -->
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<!-- ===================== MUSIC CONTROL ===================== -->
+<div id="musicBtn" role="button" tabindex="0" aria-label="Toggle music" title="Toggle music">
+  <span id="musicIcon">🔊</span>
+  <span class="music-label">music</span>
+</div>
+
+<!-- ===================== ENDING : GLOWING HEART ===================== -->
+<div id="endingOverlay" class="overlay">
+  <div class="ending-inner">
+    <svg id="bigHeart" viewBox="0 0 100 92" aria-hidden="true">
+      <defs>
+        <radialGradient id="gBigHeart" cx="50%" cy="36%" r="78%">
+          <stop offset="0%" stop-color="#ff6b95"/>
+          <stop offset="55%" stop-color="#d11a47"/>
+          <stop offset="100%" stop-color="#5e051d"/>
+        </radialGradient>
+        <radialGradient id="gBigGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd9a0" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#ffd9a0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="50" cy="46" rx="66" ry="60" fill="url(#gBigGlow)"/>
+      <path d="M50,88 C18,62 4,42 10,24 C16,7 34,8 50,26 C66,8 84,7 90,24 C96,42 82,62 50,88 Z" fill="url(#gBigHeart)" stroke="#ffd98a" stroke-width="1.4"/>
+      <path d="M50,80 C26,60 15,44 19,29" fill="none" stroke="#ffd9c9" stroke-width="2.2" opacity="0.5" stroke-linecap="round"/>
+    </svg>
+    <div class="ending-text">
+      <span class="et-1">I Love You</span>
+      <span class="et-2">Forever</span>
+      <span class="et-heart">❤️</span>
+    </div>
+    <button id="hugMe" type="button">🌹 Hug Me</button>
+    <p class="ending-hint">one more click, my love…</p>
+  </div>
+</div>
+
+<!-- ===================== FINALE : FOREVER & ALWAYS ===================== -->
+<div id="finaleOverlay" class="overlay">
+  <div class="finale-inner">
+    <div class="finale-roses">🌹</div>
+    <h2 class="finale-title">Forever &amp; Always</h2>
+    <p class="finale-sub">I Love You Forever ❤️</p>
+    <p class="finale-note">💖 Happy National Girlfriend's Day, my beautiful love 💖</p>
+  </div>
+</div>
+
+<!-- ===================== TRANSITION FLASH ===================== -->
+<div id="flash" aria-hidden="true"></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/anime.min.js"></script>
+<script>
+  if (typeof window.gsap === 'undefined') { document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script>'); }
+  if (typeof window.anime === 'undefined') { document.write('<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"><\/script>'); }
+</script>
+<script src="js/effects.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/rose.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
